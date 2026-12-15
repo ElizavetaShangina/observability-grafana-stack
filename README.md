@@ -2,6 +2,10 @@
 
 Локальный стенд наблюдаемости (Observability-as-Code) на базе Docker Compose. Демонстрирует сбор метрик по **Golden Signals**, централизованный сбор JSON-логов, алертинг и автоматический **Provisioning** дашбордов и источников данных в Grafana.
 
+![Grafana Golden Signals & Loki Logs](./docs/dashboard.png)
+
+![Grafana Golden Signals & Loki Logs](./docs/alert.png)
+
 ## Архитектура
 
 ~~~text
