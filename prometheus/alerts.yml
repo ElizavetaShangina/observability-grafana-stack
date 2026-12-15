@@ -1,0 +1,34 @@
+groups:
+  - name: golden-signals
+    rules:
+      - alert: DemoAppDown
+        expr: up{job="demo-app"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Demo app target is down"
+          description: "Prometheus cannot scrape demo-app:8080 for > 30s."
+
+      - alert: HighErrorRate
+        expr: |
+          (
+            sum(rate(http_requests_total{status="500"}[2m]))
+            /
+            clamp_min(sum(rate(http_requests_total[2m])), 0.0001)
+          ) * 100 > 5
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "High 5xx error rate (> 5%)"
+          description: "More than 5% of HTTP requests returned 500 in the last 2m."
+
+      - alert: HighLatencyP95
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[2m])) by (le)) > 0.4
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High p95 request latency (> 400ms)"
+          description: "95th percentile request latency exceeded 400ms."
